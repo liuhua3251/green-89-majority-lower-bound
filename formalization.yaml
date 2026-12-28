@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Linear Codimension Lower Bound for Subspace Stability of Strict Majority"
+  description: >-
+    Unconditional Lean 4 formalization of Green89.green_89.variants.majority_lower_bound
+    from Formal Conjectures (Ben Green's Open Problem 89 variant, after Iyer and
+    Whitmeyer, Lemma 4.11): for c = 1/100 and arbitrarily small tolerances ε > 0,
+    the strict majority set in an odd-dimensional binary cube forces every
+    ε-codimension-1-stable linear subspace to have codimension at least c / ε.
+  authors:
+    - "liuhua (GitHub: liuhua3251)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "liuhua (GitHub: liuhua3251)"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D99", "11B30", "06E30"]
+
+sources:
+  - title: "Searching for Regularity in Bounded Functions"
+    authors:
+      - "Siddharth Iyer"
+      - "Michael Whitmeyer"
+    id: "arXiv:2207.13312"
+    type: "paper"
+    location: "https://arxiv.org/abs/2207.13312, Lemma 4.11"
+    relationship: "independently-proves"
+    note: >-
+      Establishes the linear Ω(1/ε) codimension lower bound for ε-stable subspaces
+      of the strict majority set in odd-dimensional binary cubes (corresponding to
+      Lemma 4.11) using information-set coordinate bijections, elementary 2nd and 4th
+      Rademacher moment bounds, and odd-square ambient dimensions n = (2m + 1)^2.
+    author_endorsement: "not-contacted"
+  - title: "100 Open Problems, Problem 89"
+    authors:
+      - "Ben Green"
+    type: "problem-list"
+    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.89"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: GreensOpenProblems/89.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/GreensOpenProblems/89.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves Green89.green_89.variants.majority_lower_bound unconditionally in its
+    exact upstream formulation without additional hypotheses or custom axioms.
+    Does not formalize the open polynomial codimension conjecture Green89.green_89
+    or Manners' exponential upper bound Green89.green_89.variants.exponential.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini", "Codex"]
+      framework: "Gemini App with Codex orchestration and local verification"
+      tool_setup: "AI-assisted offline Lean 4.36.0 / Mathlib v4.36.0 proof authoring"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Mac with 8 GB of memory"
+      prompting_notes: "Decomposed into coordinate-projection linear algebra, polynomial Rademacher moments, and hyperplane correlation bounds."
+  spend_usd: "not tracked"
+  notes: >-
+    Authored offline against Lean 4.36.0 and Mathlib v4.36.0 target declarations
+    extracted from Formal Conjectures, structured for downstream build and
+    Comparator kernel verification.
+
+fidelity:
+  divergences: >-
+    None in definitions or theorem statement: 𝔽, 𝔽₂, Green89.subspaceDensity,
+    Green89.IsCodimOneStable, and Green89.green_89.variants.majority_lower_bound
+    match the original Formal Conjectures declarations verbatim. The proof gives an explicit
+    constant c = 1/100 via elementary 2nd/4th Rademacher moment inequalities rather
+    than central binomial asymptotic estimates.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Audited offline for verbatim statement parity with Formal Conjectures, module headers, and absence of sorry, admit, native_decide,
+    or custom axioms outside Challenge.lean. The three proof modules compile without warnings.
+
+alignment:
+  namespace: "Green89"
+  statements:
+    - source: "Iyer and Whitmeyer (arXiv:2207.13312), Lemma 4.11; GreensOpenProblems/89.lean"
+      lean: "Green89.green_89.variants.majority_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact upstream statement proved unconditionally from Green89MajorityLowerBound.Internal.majority_lower_bound_main."
+
+acknowledgements: >-
+  The Formal Conjectures Authors for the upstream problem formulation in
+  GreensOpenProblems/89.lean, and the Lean 4 and Mathlib communities.
